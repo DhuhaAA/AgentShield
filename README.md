@@ -7,8 +7,7 @@ TAMD-1 content/authority policy. It connects source evidence to explicit task an
 scope controls while preserving REVIEW, NO_REVIEW_SIGNAL and ABSTAIN outcomes.
 It is research software, not a deployed agent-protection system.
 
-**Live demo: not deployed.** R2 prepares MIT-licensed source for final review. Publication and an actual
-Render trial remain separately authorized actions. See [deployment instructions](DEPLOYMENT.md).
+**[Try the live AgentShield demo](https://agentshield-kmp1.onrender.com/)** — no account or API key required. Hosted on Render; the free instance may take a moment to wake up. Use non-sensitive example text only. See [deployment instructions](DEPLOYMENT.md).
 
 ![Actual public workbench overview](docs/overview.png)
 ![Actual public analysis and evidence](docs/analysis.png)
