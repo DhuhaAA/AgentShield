@@ -107,8 +107,9 @@ hostile-code sandbox. See [security boundaries](SECURITY.md) for exact limits an
 pending Render checks. Application logging controls do not disable provider logs.
 
 `render.yaml` is prepared, not executed. It uses the free plan, disables automatic
-deployment, pins Python and requires explicit non-secret allowed-host and HTTPS
-origin settings. The production launch uses Render's `PORT`; forwarded headers are
+deployment and pins Python. On Render, the launcher detects `RENDER=true`, uses
+`0.0.0.0:PORT` and allows the exact platform-provided hostname and HTTPS origin.
+Normal local launches stay on loopback. Forwarded headers are
 not trusted. No per-client rate limit is claimed without verified proxy identity.
 Do not deploy merely by changing the local binding or using this configuration.
 

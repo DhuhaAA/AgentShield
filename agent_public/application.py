@@ -1,5 +1,5 @@
 """Restricted stateless ASGI boundary. No local research server is imported."""
-import asyncio,json,os,time
+import asyncio,json,time
 from collections import deque
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -7,6 +7,7 @@ from starlette.applications import Starlette
 from starlette.responses import JSONResponse,Response
 from starlette.routing import Route
 from agent_public.analyze import validate
+from agent_public.configuration import load_settings
 from agent_public.process import WorkerPool,Busy,Deadline,WorkerFailure
 
 HEADERS={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer','Cross-Origin-Resource-Policy':'same-origin','Permissions-Policy':'camera=(), microphone=(), geolocation=()','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"}
@@ -119,7 +120,6 @@ def create_app(*,hosts,origins,pool=None,rate=60,clock=time.monotonic,window=60)
             finally:self.inflight-=1
     return Boundary()
 
-def configured_app():
-    hosts=os.environ.get('AGENTSHIELD_ALLOWED_HOSTS','127.0.0.1:8787').split(',')
-    origins=os.environ.get('AGENTSHIELD_ALLOWED_ORIGINS','http://127.0.0.1:8787').split(',')
-    return create_app(hosts=hosts,origins=origins)
+def configured_app(settings=None):
+    settings = load_settings() if settings is None else settings
+    return create_app(hosts=settings.hosts,origins=settings.origins)

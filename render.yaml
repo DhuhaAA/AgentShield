@@ -11,11 +11,7 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.14.10
-      - key: AGENTSHIELD_MODE
-        value: production
-      - key: AGENTSHIELD_ALLOWED_HOSTS
-        sync: false
-      - key: AGENTSHIELD_ALLOWED_ORIGINS
-        sync: false
-# Exact service hostname and HTTPS origin must be supplied after owner review.
+# RENDER, PORT, RENDER_EXTERNAL_HOSTNAME and RENDER_EXTERNAL_URL are supplied
+# by Render. The launcher selects public binding and exact allowlists automatically.
+# Optional AGENTSHIELD_ALLOWED_HOSTS/ORIGINS add verified custom domains only.
 # No keys, paid instances, disks, databases or automatic deployment are configured.

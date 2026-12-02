@@ -20,10 +20,15 @@ Creation initiates deployment, so do not create/connect a service before approva
 Use Python 3.14.10 (.python-version and PYTHON_VERSION), build command
 `python -m pip install --require-hashes -r requirements.lock`, start command
 `python -B -m agent_public`, health path /healthz, and automatic deploys Off.
-Set AGENTSHIELD_MODE to production. Let Render supply PORT; production binds
-0.0.0.0:PORT. Set AGENTSHIELD_ALLOWED_HOSTS to the exact assigned hostname and
-AGENTSHIELD_ALLOWED_ORIGINS to its exact https:// origin, with no trailing slash,
-wildcard or path. Add only verified additional host/origin pairs if necessary.
+Render supplies RENDER=true, PORT, RENDER_EXTERNAL_HOSTNAME and RENDER_EXTERNAL_URL.
+The launcher automatically binds 0.0.0.0:PORT and accepts the exact platform hostname
+and HTTPS origin. No AGENTSHIELD_* variables are required for the assigned Render
+domain; remove stale manual values. For verified custom domains only, optionally
+set AGENTSHIELD_ALLOWED_HOSTS and AGENTSHIELD_ALLOWED_ORIGINS to additional exact
+hostname/HTTPS-origin pairs, with no trailing slash, wildcard or path. Outside
+Render, explicit production mode still requires all three host/origin/PORT settings;
+normal local development binds 127.0.0.1 (default port 8787). Startup logs show only
+the selected mode, binding address and port, without request or environment data.
 Do not add API keys, model caches or private environment variables.
 
 render.yaml prepares these settings but does not verify a hosting account, reserve
