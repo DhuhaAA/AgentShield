@@ -1,0 +1,21 @@
+# Prepared only. No service/account created; do not deploy without explicit trial authorization.
+services:
+  - type: web
+    name: agentshield-public
+    runtime: python
+    plan: free
+    autoDeployTrigger: "off"
+    buildCommand: python -m pip install --require-hashes -r requirements.lock
+    startCommand: python -B -m agent_public
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.10
+      - key: AGENTSHIELD_MODE
+        value: production
+      - key: AGENTSHIELD_ALLOWED_HOSTS
+        sync: false
+      - key: AGENTSHIELD_ALLOWED_ORIGINS
+        sync: false
+# Exact service hostname and HTTPS origin must be supplied after owner review.
+# No keys, paid instances, disks, databases or automatic deployment are configured.
